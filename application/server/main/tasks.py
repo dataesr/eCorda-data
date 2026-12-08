@@ -14,37 +14,46 @@ def create_task_eCorda() -> None:
     URL = os.getenv('ECORDA_API')
     extractionDate = NewDate('HORIZON', URL)
     logger.debug(f'extractionDate : {extractionDate}')
-    LIST_DATA = ['extractionDate',
-                'countries',
-                'eurostatNuts',
-                'calls',
-                'topics',
-                'topicLbDivisions',
-                'typeOfActions',
-                'typeOfActionsAttributes',
-                'eit',
-                'proposals',
-                'proposals/applicants',
-                'proposals/applicants/departments',
-                'proposals/keywords',
-                'projects',
-                'projects/participants',
-                'projects/principalInvestigators',
-                'projects/participants/departments',
-                'legalEntities',
-                'legalEntitiesDepartments',
-                'legalEntitiesLinks',
-                'projects/payments',
-                'projects/reporting/formC',
-                'projects/reporting/iprs',
-                'projects/euroSciVocTaxonomy',
-                'projects/reporting/publications',
-                'projects/hrpResult',
-                'projects/innovationRadar',
-                'projects/cascadingProjects',
-                'projects/participants/cascadingParticipants',
-                'projects/datasets'
-                ]
+    LIST_DATA = [
+        'calls',
+        'correctionMechanism'
+        'countries',
+        'eit',
+        'eurostatNuts',
+        'extractionDate',
+        'legalEntities',
+        'legalEntitiesDepartments',
+        'legalEntitiesLinks',
+        'projects',
+        'projects/cascadingProjects',
+        'projects/datasets'
+        'projects/euroSciVocTaxonomy',
+        'projects/hrpResult',
+        'projects/innovationRadar',
+        'projects/participants',
+        'projects/participants/cascadingParticipants',
+        'projects/participants/departments',
+        'projects/payments',
+        'projects/principalInvestigators',
+        'projects/projectCrFstpBeneficiaries'
+        'projects/projectCrFstpSubCalls'
+        'projects/projectPrSummaPayments'
+        'projects/reporting/formC',
+        'projects/reporting/iprs',
+        'projects/reporting/publications',
+        'proposals',
+        'proposals/applicants',
+        'proposals/applicants/cascadingApplicants'
+        'proposals/applicants/departments',
+        'proposals/cascadingProposals'
+        'proposals/eicFundPortfolio'
+        'proposals/keywords',
+        'topicLbDivisions',
+        'topicMetadata'
+        'topics',
+        'typeOfActions',
+        'typeOfActionsAttributes',
+    ]
 
     extraction_all('HORIZON', LIST_DATA, URL)
     create_csv_json('HORIZON', LIST_DATA)
